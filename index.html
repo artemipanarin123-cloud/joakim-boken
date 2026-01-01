@@ -1,0 +1,88 @@
+<!DOCTYPE html>
+<html lang="sv">
+<head>
+<meta charset="UTF-8">
+<title>Joakim-boken</title>
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+<style>
+body {
+  margin: 0;
+  background: #eaf6ff;
+  font-family: Arial, sans-serif;
+  display: flex;
+  justify-content: center;
+}
+
+#book {
+  max-width: 600px;
+  width: 100%;
+  text-align: center;
+}
+
+img {
+  width: 100%;
+  border-radius: 12px;
+}
+
+.controls {
+  margin: 12px 0;
+}
+
+button {
+  padding: 14px 18px;
+  margin: 5px;
+  font-size: 16px;
+  border: none;
+  border-radius: 8px;
+  background: #ffd43b;
+  cursor: pointer;
+}
+</style>
+</head>
+
+<body>
+
+<div id="book">
+  <img id="pageImage" src="page1.png">
+  <audio id="pageAudio" src="page1.mp3"></audio>
+
+  <div class="controls">
+    <button onclick="prevPage()">⬅ Föregående</button>
+    <button onclick="playAudio()">🔊 Spela</button>
+    <button onclick="nextPage()">Nästa ➡</button>
+  </div>
+</div>
+
+<script>
+let page = 1;
+const totalPages = 7;
+
+function loadPage() {
+  document.getElementById("pageImage").src = "page" + page + ".png";
+  const audio = document.getElementById("pageAudio");
+  audio.src = "page" + page + ".mp3";
+  audio.play();
+}
+
+function nextPage() {
+  if (page < totalPages) {
+    page++;
+    loadPage();
+  }
+}
+
+function prevPage() {
+  if (page > 1) {
+    page--;
+    loadPage();
+  }
+}
+
+function playAudio() {
+  document.getElementById("pageAudio").play();
+}
+</script>
+
+</body>
+</html>
